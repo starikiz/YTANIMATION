@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Pen, bodyFront, townsfolk, fxBurst, fxContact, fxShadow, Outfit, Expr, FrontOpts, SideOpts, bodySide, SKINS } from "./toon";
 import { drawRooster, fxGurgle, fxDropper, fxBrainCard, RoosterPose } from "./rooster";
 import {
-  FPS, SHOTS, V3, W, mikeRunZ, smooth, clamp01, S_TOP, MIKE_S, walkX, tripX, axeK, LLOYD_AT, MIL_HOME, FAMILY, YARD_MIKE, TRIP_Z, STAGE_DROP, STATUE,
+  FPS, SHOTS, V3, W, mikeRunZ, TRUCK_Z, smooth, clamp01, S_TOP, MIKE_S, walkX, tripX, axeK, LLOYD_AT, MIL_HOME, FAMILY, YARD_MIKE, TRIP_Z, STAGE_DROP, STATUE,
   STUMP, POST, POST_TOP, LAB, TABLE_TOP, TENT, STAGE, STAGE_TOP, STREET, MikeState,
 } from "./story";
 import { NOINK } from "./ink";
@@ -385,9 +385,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (sent) burstAt(out, t, 57.35, [TENT[0] + 1.62, 1.28, TENT[2] - 0.05], 0.4, 7);
       break;
     }
+    case 11:
+      for (const sd of [-1, 1]) burstAt(out, t, W.kirmak - 0.03, [2.45, 1.25, TRUCK_Z + sd * 0.62], 0.7, 6);
+      break;
     case 16: break;
     case 18:
-      out.fx.push({ key: "dropperFlat", cw: 260, ch: 180, draw: (p) => fxDropper(p), x: STAGE_DROP[0], y: STAGE_DROP[1], z: STAGE_DROP[2], w: 0.3, h: 0.21, flat: true, rot: 0.5 });
+      out.fx.push({ key: "dropperFlat", cw: 260, ch: 180, draw: (p) => fxDropper(p), x: STAGE_DROP[0], y: STAGE_DROP[1] + 0.1, z: STAGE_DROP[2], w: 0.42, h: 0.29, rot: 0.06 });
       break;
     case 19: {
       sidewalks(cam, t, out);

@@ -236,7 +236,7 @@ const tent = (b: Batch, x: number, z: number) => {
   box(b, deck, -2.4, 2.4, 0, STAGE_TOP, -1.4, 1.4, 0, STAGE);
   box(b, lam("stageSkirt", () => ({ color: "#8c2f3a" })), -2.42, 2.42, 0, STAGE_TOP - 0.05, 1.4, 1.44, 0, STAGE);
   for (const s of [-1, 1]) cyl(b, pole, STAGE[0] + s * 2.3, STAGE_TOP, STAGE[2] - 1.3, 0.07, 2.8, 8);
-  box(b, lam("curtain", () => ({ color: "#8c2f3a" })), -2.3, 2.3, STAGE_TOP, STAGE_TOP + 2.8, -1.36, -1.3, 0, STAGE);
+  box(b, lam("curtain", () => ({ color: "#6e2c4a" })), -2.3, 2.3, STAGE_TOP, STAGE_TOP + 2.8, -1.36, -1.3, 0, STAGE);
 };
 
 /** everything static: called once by world.ts */
@@ -304,7 +304,7 @@ export const buildSets = (root: THREE.Object3D) => {
     cyl(b, cactus, cx, 0, cz, 0.35 * s, 4 * s, 10);
     for (const sd of [-1, 1]) { cyl(b, cactus, cx + sd * 0.8 * s, 1.6 * s, cz, 0.22 * s, 1.6 * s, 8); box(b, cactus, -0.8 * s, 0, 1.5 * s, 1.8 * s, -0.15 * s, 0.15 * s, sd > 0 ? Math.PI : 0, [cx, 0, cz]); }
   }
-  for (const [mx, mz, w, d, h] of [[-80, -240, 160, 60, 40], [90, -280, 200, 70, 50]] as const) mesa(b, MOTEL[0] + mx, MOTEL[2] + mz, w, d, h);
+  for (const [mx, mz, w, d, h] of [[-70, -150, 80, 55, 26], [75, -175, 100, 65, 32], [-10, -230, 120, 70, 38]] as const) mesa(b, MOTEL[0] + mx, MOTEL[2] + mz, w, d, h);
   // ---- STREET (present day) ----
   const sr = lam("roadNew", () => ({ map: asphalt(false) }));
   b.add(quad(V(STREET[0] - 6, 0.02, STREET[2] + 200), V(STREET[0] + 6, 0.02, STREET[2] + 200), V(STREET[0] + 6, 0.02, STREET[2] - 200), V(STREET[0] - 6, 0.02, STREET[2] - 200), 2, 40), sr);

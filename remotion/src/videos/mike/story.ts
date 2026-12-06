@@ -153,10 +153,10 @@ const CAMS: Record<number, Key[]> = {
   // 9 the brain card floating over the yard (Mike beside it)
   9: [{ f: shotStart(9), s: (f) => dolly([0.35, 1.05, 3.2], [0.1, 1.05, 0], pushK(f, shotStart(9), 0.0012), { fov: 40 }) }],
   // 10 Mike strolls the yard and pecks: tracking side view
-  10: [{ f: shotStart(10), s: (f) => { const x = walkX(T(f)); return { pos: [x + 0.3, 0.55, 3.0], look: [x + 0.15, 0.32, 0.9], fov: 38 }; } }],
+  10: [{ f: shotStart(10), s: (f) => { const x = walkX(Math.min(T(f), W.aclik + 0.25)), k = pushK(f, F(W.aclik), 0.0025); return { pos: [x + 0.12 * k, 0.32 + 0.23 * k, 0.9 + 2.1 * k], look: [x - 0.03, 0.32, 0.9], fov: 38 }; } }],
   // 11 the truck: front 3/4 as the lights pop; wide as it drives off, wobbling
   11: [
-    { f: shotStart(11), s: (f) => dolly([6.8, 2.3, TRUCK_Z + 7.8], [0.3, 0.9, TRUCK_Z], pushK(f, shotStart(11), 0.0025), { fov: 36 }) },
+    { f: shotStart(11), s: (f) => dolly([8.2, 2.4, TRUCK_Z + 8.4], [1.5, 1.0, TRUCK_Z], pushK(f, shotStart(11), 0.0022), { fov: 38 }) },
     { f: F(W.motor) + 6, cut: true, s: (f) => { const x = truckX(T(f)); return { pos: [x * 0.8 - 1.5, 2.3, TRUCK_Z + 12.5], look: [x + 0.8, 0.9, TRUCK_Z], fov: 44 }; } },
   ],
   // 12 Lloyd with the eyedropper; CU of the dropper at the neck on "doğrudan boynundan"
@@ -178,7 +178,7 @@ const CAMS: Record<number, Key[]> = {
   // 17 dusk motel and its neon star
   17: [{ f: shotStart(17), s: (f) => zoom(at(MOTEL, 27, 2.0, 22), at(MOTEL, 10, 4.4, -2), 46, pushK(f, shotStart(17), 0.0018)) }],
   // 18 the forgotten dropper on the empty stage
-  18: [{ f: shotStart(18), s: (f) => dolly([STAGE[0] + 1.5, STAGE_TOP + 1.05, STAGE[2] + 2.7], [STAGE_DROP[0], STAGE_TOP + 0.3, STAGE_DROP[2] - 0.4], pushK(f, shotStart(18), 0.0025), { fov: 38, roll: -0.03 }) }],
+  18: [{ f: shotStart(18), s: (f) => dolly([STAGE_DROP[0] + 0.8, STAGE_TOP + 0.36, STAGE_DROP[2] + 1.35], [STAGE_DROP[0], STAGE_TOP + 0.14, STAGE_DROP[2]], pushK(f, shotStart(18), 0.0025), { fov: 36, roll: -0.03 }) }],
   // 19 present-day Fruita: festival street wide; chicken dancers; 5K runners; the statue on "çok yerinde"
   19: [
     { f: shotStart(19), s: (f) => dolly(at(STREET, 2.6, 3.2, 26), at(STREET, 0, 2.0, -4), pushK(f, shotStart(19), 0.0018), { fov: 44 }) },
