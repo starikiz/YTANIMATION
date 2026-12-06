@@ -1,7 +1,7 @@
 # Mike the Headless Chicken — script (draft v1)
 
 Working title: **The Chicken Who Didn't Need a Head**
-Composition: `MikeShort`, 1080x1920, 30 fps, final 1440x2560. English, one steady narrator tone, no captions.
+Composition: `MikeShort`, 1080x1920, 30 fps, final 1440x2560. TURKISH (user changed language 2026-12-06), one steady narrator tone; voice generated with VoiceStudio (OmniVoice), no captions.
 
 ## Facts (with sources)
 - 10 Sep 1945, Fruita, Colorado: farmer Lloyd Olsen beheaded a young rooster for dinner; he aimed to leave a generous neck because his mother-in-law, coming to dinner, liked the neck. The bird got up and kept moving. — Wikipedia; Britannica; Mental Floss
@@ -25,7 +25,7 @@ Sources:
 - https://www.nationalgeographic.com/travel/article/strange_planet_mike_the_headle
 - https://www.miketheheadlesschicken.org/5k-run
 
-## Voice-over
+## Voice-over (English draft v1 — superseded by Turkish)
 
 [HOOK]
 In 1945, a farmer cut off a chicken's head. The chicken didn't seem to mind.
@@ -50,6 +50,32 @@ For eighteen months, Mike toured the country. Then one night, in a motel in Phoe
 
 [CALLBACK TWIST]
 Today, Fruita throws Mike a festival every May, with a chicken dance and a five K race. Fitting. He spent his whole life running around like... well.
+
+## Voice-over (Türkçe — FINAL language, user request 2026-12-06)
+
+[HOOK]
+1945'te bir çiftçi, bir tavuğun kafasını kesti. Tavuk pek umursamadı.
+
+[SETTING]
+Colorado'da küçük bir kasaba: Fruita. Lloyd Olsen'in kayınvalidesi akşam yemeğine geliyordu ve tavuğun boynuna bayılıyordu. Lloyd da baltayı yüksekten indirdi; kayınvalidesine uzun, güzel bir boyun kalsın diye.
+
+[ACTION]
+Horoz ayağa kalktı. Gagalamaya çalıştı. Tüylerini düzeltmeye çalıştı. Ötmeye çalıştı. Ağzından sadece bir gurultu çıktı. Ertesi sabah hâlâ yaşıyordu. Hâlâ kafasızdı.
+
+[DEADPAN DOUBLE]
+Neyse ki balta şah damarını ıskalamıştı, bir kan pıhtısı da kanamayı durdurdu. Ne yazık ki yüzünü ıskalamamıştı.
+
+[EXPLANATION]
+Tavuğun beyni, kafatasının epey arkasında durur. Balta gagayı, gözleri ve kafanın çoğunu götürdü ama beynin büyük kısmı yerinde kaldı: kalbi, nefesi ve açlığı yöneten kısım. Bir arabanın farlarını kırmak gibi. Motor çalışmaya devam eder. Sadece nereye gittiğini göremezsin.
+
+[CONSEQUENCE]
+Lloyd onu damlalıkla, doğrudan boynundan süt ve suyla besledi. Bilim insanları bakmaya geldi. Life dergisi bakmaya geldi. Sonra bütün Amerika, bakmak için yirmi beş sent ödedi.
+
+[SNAP]
+Mike on sekiz ay boyunca ülkeyi gezdi. Sonra bir gece, Phoenix'te bir motelde boğulmaya başladı. Boğazını temizleyen damlalık, bir önceki gösteride unutulmuştu.
+
+[CALLBACK TWIST]
+Bugün Fruita, her mayıs Mike için bir festival düzenliyor. Tavuk dansı yarışması ve beş kilometrelik bir koşu var. Çok yerinde. Mike da bütün ömrünü... kafası kesik tavuk gibi koşturarak geçirmişti.
 
 ## Visual beats (draft, for story.ts)
 1. Hook: farmyard, axe silhouette, white flash; headless rooster card stands up, looks around (no head).
