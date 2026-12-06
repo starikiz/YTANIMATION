@@ -581,9 +581,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
       if (prop[0] === "axe") {
-        p.band(Rh([[hx, hy + 16 * u], [hx, hy - 78 * u]]), "#9a6a3c", 5 * u, 1.5 * u, "round");
-        p.poly(Rh([[hx - 3 * u, hy - 86 * u], [hx + 26 * u, hy - 96 * u], [hx + 30 * u, hy - 62 * u], [hx - 3 * u, hy - 66 * u]]), "#9aa3ad", 2.2 * u);
-        p.stroke(Rh([[hx + 27 * u, hy - 93 * u], [hx + 30 * u, hy - 65 * u]]), 2.2 * u, "#e6ecf2");
+        p.band(Rh([[hx, hy + 20 * u], [hx, hy - 118 * u]]), "#9a6a3c", 6 * u, 1.6 * u, "round");
+        p.poly(Rh([[hx - 4 * u, hy - 128 * u], [hx + 40 * u, hy - 142 * u], [hx + 46 * u, hy - 92 * u], [hx - 4 * u, hy - 98 * u]]), "#9aa3ad", 2.6 * u);
+        p.stroke(Rh([[hx + 41 * u, hy - 138 * u], [hx + 45 * u, hy - 96 * u]]), 2.6 * u, "#e6ecf2");
       } else {
         p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
         p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);

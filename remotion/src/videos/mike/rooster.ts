@@ -166,6 +166,7 @@ export const fxBrainCard = (p: Pen, u: number) => {
   p.poly(ell(225, 255, 70, 58, -10), "#f2a0b4", 7);
   for (let i = 0; i < 3; i++) p.arc(205 + i * 24, 250, 14, 22, 200, 340, 5, "#c06a82");
   p.dot(370, 230, 10);
+  if (u < 0) return;
   // the cut line sweeps in front of the brain
   const x = 320 + 0 * u, dash = 18;
   for (let y = 70 + ((u * 60) % (dash * 2)); y < 450; y += dash * 2) p.stroke([[x, y], [x + 10, y + dash]], 9, "#c0353a");

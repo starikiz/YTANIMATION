@@ -1,0 +1,46 @@
+  0.00  wind
+  0.60  cluck
+  0.95  cluck
+  2.30  cluck
+  2.55  cluck
+  3.82  swish
+  4.06  chop
+  4.75  flap
+ 13.90  swish
+ 14.12  chop
+ 17.45  flap
+ 18.90  peck
+ 19.85  rustle
+ 21.20  wheeze
+ 22.22  gurgle
+ 23.90  wind
+ 26.60  wind
+ 36.05  swish
+ 42.50  peck
+ 43.06  peck
+ 43.50  engine idle
+ 44.50  glass pop
+ 44.62  glass pop
+ 45.25  engine drive
+ 48.60  wind
+ 50.12  squish
+ 52.80  scribble
+ 53.40  scribble
+ 54.20  wind
+ 54.78  flash
+ 55.38  flash
+ 55.70  murmur
+ 57.33  coin
+ 58.70  road engine
+ 58.80  whoosh
+ 61.10  crickets
+ 61.15  neon buzz
+ 64.00  wind
+ 67.60  murmur
+ 67.70  cheer
+ 70.80  clap
+ 70.81  clap
+ 71.25  clap
+ 71.26  clap
+ 76.40  whoosh
+ 77.30  cheer

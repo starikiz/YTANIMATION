@@ -1,3 +1,6 @@
 remotion/node_modules/
 remotion/out/
 shorts/*/voice/proc/
+shorts/*/audio/*.wav
+!shorts/*/audio/mix.wav
+shorts/*/audio/__pycache__/

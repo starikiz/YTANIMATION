@@ -2,7 +2,7 @@
 //   FARM   (0, 0)      Olsen farmyard: farmhouse, red barn, chopping stump, rail fence, trees, red mesas behind
 //   LAB    (0, 120)    university courtyard: brick hall, a table with a white cloth (the scientists' look)
 //   TENT   (120, 0)    striped sideshow tent, ticket booth, bunting, a little stage
-//   MOTEL  (0, -160)   desert roadside motel at dusk: long low block, doors, neon star sign, road
+//   MOTEL  (400, 400)   desert roadside motel at dusk: long low block, doors, neon star sign, road
 //   STREET (-140, 0)   present-day Fruita main street: brick shops, bunting, the statue plinth, runners' road
 // The pickup truck (explanation beat) is dynamic and lives in world.ts.
 import * as THREE from "three";
@@ -13,15 +13,15 @@ import { NOINK } from "./ink";
 export type V3 = [number, number, number];
 export const FARM: V3 = [0, 0, 0];
 export const STUMP: V3 = [0, 0, 0];
-export const POST: V3 = [3.2, 0, 5.2]; // the fence post Mike stands on at sunrise (top at 1.25 m)
+export const POST: V3 = [24 - 8 * 48 / 18, 0, 5.2]; // the fence post Mike stands on at sunrise (top at 1.25 m)
 export const POST_TOP = 1.25;
 export const LAB: V3 = [0, 0, 120];
 export const TABLE: V3 = [0, 0, 120];
 export const TABLE_TOP = 0.92;
 export const TENT: V3 = [120, 0, 0];
-export const STAGE: V3 = [120, 0, -7.5];
+export const STAGE: V3 = [114.2, 0, -2.6];
 export const STAGE_TOP = 0.7;
-export const MOTEL: V3 = [0, 0, -160];
+export const MOTEL: V3 = [400, 0, 400];
 export const STREET: V3 = [-140, 0, 0];
 export const PLINTH: V3 = [-140, 0, -6];
 export const PLINTH_TOP = 1.6;
@@ -64,7 +64,7 @@ const stripes = () => ctex("tentStripes", 512, 256, (g) => {
   for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#f6efe0" : "#d23b3b"; g.fillRect(i * 32, 0, 32, 256); }
 });
 const mesaTex = () => ctex("mesaRock", 1024, 512, (g, r) => {
-  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#d9774a"); gr.addColorStop(0.55, "#c45f3c"); gr.addColorStop(1, "#a9533a");
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#d4653c"); gr.addColorStop(0.55, "#b9502f"); gr.addColorStop(1, "#9c4430");
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
   for (let y = 40; y < 512; y += 38 + r() * 30) { g.fillStyle = `rgba(90,40,30,${0.18 + r() * 0.1})`; g.fillRect(0, y, 1024, 5 + r() * 6); }
   for (let k = 0; k < 40; k++) { g.fillStyle = "rgba(70,30,25,0.18)"; const x = r() * 1024; g.fillRect(x, 0, 4 + r() * 6, 512); }
@@ -117,17 +117,27 @@ export const bush = (b: Batch, x: number, z: number, s = 1, seed = 2) => {
 };
 /** red mesa (Colorado National Monument) as a stepped, slightly tapered block */
 const mesa = (b: Batch, x: number, z: number, w: number, d: number, h: number) => {
+  // butte: a sloped talus skirt under a steep cliff band with a flat cap; 9-sided, jittered, squashed to w x d
   const m = lam("mesa", () => ({ map: mesaTex() }));
-  const top = lam("mesaTop", () => ({ color: "#b98a5a" }));
-  const steps = [[1, 0.55], [0.82, 0.3], [0.64, 0.15]];
-  let y = 0;
-  for (const [k, hh] of steps) {
-    const hw = (w * k) / 2, hd = (d * k) / 2, y1 = y + h * hh;
-    for (const [a, c] of [[V(-hw, y, hd), V(hw, y1, hd)]] as const) void a, c;
-    b.add(boxGeo(V(x - hw, y, z - hd), V(x + hw, y1, z + hd), 30), m);
-    b.add(quad(V(x - hw, y1 + 0.01, z + hd), V(x + hw, y1 + 0.01, z + hd), V(x + hw, y1 + 0.01, z - hd), V(x - hw, y1 + 0.01, z - hd)), top);
-    y = y1;
-  }
+  const top = lam("mesaTop", () => ({ color: "#b5774a" }));
+  const seed = Math.abs(Math.round(x * 7 + z * 13));
+  const jit = (g: THREE.BufferGeometry) => {
+    const p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      const a = Math.atan2(p.getZ(i), p.getX(i)), k = 1 + 0.12 * Math.sin(a * 3 + seed) + 0.07 * Math.sin(a * 5 + seed * 0.7);
+      p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k);
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  const sc = new THREE.Matrix4().makeScale(1, 1, d / w);
+  const talus = jit(new THREE.CylinderGeometry(0.4 * w, 0.55 * w, 0.32 * h, 9, 1, true).translate(0, 0.16 * h, 0));
+  const cliff = jit(new THREE.CylinderGeometry(0.33 * w, 0.37 * w, 0.68 * h, 9, 1, false).translate(0, 0.32 * h + 0.34 * h, 0));
+  const place = new THREE.Matrix4().makeTranslation(x, 0, z).multiply(sc);
+  b.add(talus, m, place.clone());
+  b.add(cliff, m, place.clone());
+  const cap = jit(new THREE.CircleGeometry(0.33 * w, 9).rotateX(-Math.PI / 2).translate(0, h + 0.05, 0));
+  b.add(cap, top, place.clone());
 };
 const fenceLine = (b: Batch, x0: number, z0: number, x1: number, z1: number, posts = 2.6) => {
   const wood = lam("fenceWood", () => ({ map: beam(), color: "#d6b48a" }));
@@ -251,12 +261,12 @@ export const buildSets = (root: THREE.Object3D) => {
   // hay bales, water trough, a cart wheel
   const hay = lam("hay", () => ({ color: "#e2c26a" }));
   for (const [hx, hz] of [[7.5, -6.5], [8.6, -7.2], [8.0, -6.8]] as const) b.add(new THREE.CylinderGeometry(0.6, 0.6, 1.1, 18).rotateZ(Math.PI / 2), hay, new THREE.Matrix4().makeTranslation(hx, hx === 8.0 ? 1.65 : 0.6, hz));
-  box(b, lam("trough", () => ({ color: "#7d848c" })), -1, 1, 0, 0.55, -0.35, 0.35, 0.3, [-5.5, 0, -2.5]);
+  box(b, lam("trough", () => ({ color: "#7d848c" })), -1, 1, 0, 0.55, -0.35, 0.35, 0.3, [5.6, 0, -3.8]);
   for (const [tx, tz, s, sd] of [[-20, -24, 1.3, 3], [-16, -28, 1.1, 4], [22, -30, 1.4, 5], [28, -10, 1.2, 6], [-28, -6, 1.25, 7], [-30, 14, 1.1, 8], [30, 16, 1.3, 9], [-8, 30, 1.2, 10], [12, 34, 1.4, 11], [-36, -40, 1.5, 12], [40, -36, 1.4, 13]] as const)
     tree(b, tx, tz, s, sd);
   for (const [bx, bz] of [[-13, -7.5], [-6, -7.6], [4, -9], [18, -6]] as const) bush(b, bx, bz, 1, bx * 7);
   // red mesas on the horizon (behind the farm, toward -z, and to the side)
-  for (const [mx, mz, w, d, h] of [[-120, -260, 220, 70, 46], [110, -300, 260, 80, 58], [10, -360, 300, 90, 70], [-300, -200, 160, 120, 40], [300, -150, 180, 100, 44]] as const) mesa(b, mx, mz, w, d, h);
+  for (const [mx, mz, w, d, h] of [[-58, -100, 70, 45, 22], [52, -118, 90, 55, 27], [0, -150, 110, 60, 34], [-120, -135, 80, 60, 26], [130, -85, 70, 50, 20]] as const) mesa(b, mx, mz, w, d, h);
   // ---- LAB: brick hall + table ----
   const hall = lam("hallBrick", () => ({ map: stoneHD("hallBrick", ["#b5603f", "#a9553a", "#bf6a48", "#9e4f36"], "#e6d3b8") }));
   box(b, hall, -14, 14, 0, 9, -6, 0, 0, [LAB[0], 0, LAB[2] - 6]);
@@ -289,11 +299,12 @@ export const buildSets = (root: THREE.Object3D) => {
   cyl(b, lam("signPole", () => ({ color: "#5a5f68" })), MOTEL[0] + 18, 0, MOTEL[2] + 0.5, 0.15, 7.5, 10);
   // saguaro-ish cacti and desert buttes
   const cactus = lam("cactus", () => ({ color: "#5e8f4a" }));
-  for (const [cx, cz, s] of [[-24, -150, 1], [26, -172, 1.2], [-34, -178, 0.9], [40, -150, 1.1]] as const) {
+  for (const [cx0, cz0, s] of [[-24, 12, 1], [26, -12, 1.2], [-34, -18, 0.9], [44, 14, 1.1], [-60, -25, 1.3], [70, -30, 1.0]] as const) {
+    const cx = MOTEL[0] + cx0, cz = MOTEL[2] + cz0;
     cyl(b, cactus, cx, 0, cz, 0.35 * s, 4 * s, 10);
     for (const sd of [-1, 1]) { cyl(b, cactus, cx + sd * 0.8 * s, 1.6 * s, cz, 0.22 * s, 1.6 * s, 8); box(b, cactus, -0.8 * s, 0, 1.5 * s, 1.8 * s, -0.15 * s, 0.15 * s, sd > 0 ? Math.PI : 0, [cx, 0, cz]); }
   }
-  for (const [mx, mz, w, d, h] of [[-80, -420, 160, 60, 50], [90, -460, 200, 70, 62]] as const) mesa(b, mx, mz, w, d, h);
+  for (const [mx, mz, w, d, h] of [[-80, -240, 160, 60, 40], [90, -280, 200, 70, 50]] as const) mesa(b, MOTEL[0] + mx, MOTEL[2] + mz, w, d, h);
   // ---- STREET (present day) ----
   const sr = lam("roadNew", () => ({ map: asphalt(false) }));
   b.add(quad(V(STREET[0] - 6, 0.02, STREET[2] + 200), V(STREET[0] + 6, 0.02, STREET[2] + 200), V(STREET[0] + 6, 0.02, STREET[2] - 200), V(STREET[0] - 6, 0.02, STREET[2] - 200), 2, 40), sr);
@@ -374,6 +385,8 @@ export class Truck {
     add(new THREE.BoxGeometry(2.1, 0.08, 1.6), dark, -1.75, 1.16, 0);         // bed floor
     add(new THREE.BoxGeometry(0.12, 0.7, 1.5), chrome, 2.32, 0.85, 0);        // grille
     add(new THREE.BoxGeometry(4.9, 0.14, 1.9), dark, 0.05, 0.55, 0);          // running boards / chassis
+    add(new THREE.BoxGeometry(0.16, 0.16, 1.95), chrome, 2.46, 0.5, 0);       // front bumper
+    add(new THREE.BoxGeometry(0.14, 0.14, 1.85), chrome, -2.9, 0.55, 0);      // rear bumper
     for (const s of [-1, 1]) {
       const fender = new THREE.CylinderGeometry(0.62, 0.62, 0.32, 16, 1, false, 0, Math.PI); fender.rotateX(Math.PI / 2); fender.rotateZ(-Math.PI / 2);
       add(fender.clone(), paint, 1.45, 0.55, s * 0.85);
