@@ -10,7 +10,7 @@ render() {
   local i=$1 r=${CHUNKS[$1]} f=out/mike/final/part$1.mp4
   [ -s "$f" ] && { echo "part$i exists"; return; }
   npx remotion render src/index.ts MikeShort "$f.tmp.mp4" --frames="$r" --scale=1.3333333333333333 --codec h264 --crf 16 \
-    --concurrency=3 --browser-executable=/opt/pw-browsers/chromium_headless_shell --gl=swangle 2>&1 | grep -E "Encoded|Error|error" | tail -2
+    --concurrency=3 --timeout=240000 --browser-executable=/opt/pw-browsers/chromium_headless_shell --gl=swangle 2>&1 | grep -E "Encoded|Error|error" | tail -2
   mv "$f.tmp.mp4" "$f"
 }
 mux() {
