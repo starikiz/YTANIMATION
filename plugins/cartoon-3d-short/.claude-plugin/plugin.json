@@ -1,0 +1,8 @@
+{
+  "name": "cartoon-3d-short",
+  "version": "1.0.0",
+  "description": "Make 55-70 s vertical cartoon story shorts (2D characters in a colourful 3D world) with three.js inside Remotion. Wraps the skill from github.com/mromidev/claude-animated-shorts (MIT).",
+  "author": { "name": "mromidev" },
+  "homepage": "https://github.com/mromidev/claude-animated-shorts",
+  "license": "MIT"
+}

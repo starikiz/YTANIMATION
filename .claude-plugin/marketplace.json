@@ -1,0 +1,12 @@
+{
+  "name": "ytanimation",
+  "owner": { "name": "starikiz" },
+  "metadata": { "description": "Animated YouTube Shorts tooling" },
+  "plugins": [
+    {
+      "name": "cartoon-3d-short",
+      "source": "./plugins/cartoon-3d-short",
+      "description": "Cartoon 3D story shorts with three.js + Remotion (from mromidev/claude-animated-shorts)."
+    }
+  ]
+}

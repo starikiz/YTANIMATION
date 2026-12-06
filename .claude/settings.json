@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "ytanimation": {
+      "source": { "source": "github", "repo": "starikiz/ytanimation" }
+    }
+  },
+  "enabledPlugins": {
+    "cartoon-3d-short@ytanimation": true
+  }
+}
